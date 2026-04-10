@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Близость по Сунне">
+<link rel="apple-touch-icon" href="иконка.png"> ```
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>semya_islam — Практический гид</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #2d4a3e; --accent: #c5a36b; --bg: #fdfaf6; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: #333; scroll-behavior: smooth; }
+        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+        .glass-nav { background: rgba(253, 250, 246, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(45, 74, 62, 0.08); }
+        .dua-box { border-left: 4px solid var(--accent); background: #fff; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05); }
+        .case-study { background-color: #f1f5f2; border-radius: 1.5rem; position: relative; }
+        .case-study::after { content: "РЕАЛЬНЫЙ КЕЙС"; position: absolute; top: 1.5rem; right: 1.5rem; font-size: 0.65rem; font-weight: 900; letter-spacing: 0.1em; color: var(--accent); opacity: 0.6; }
+        .prose p { margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .custom-checkbox { width: 1.25rem; height: 1.25rem; border: 2px solid var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; }
+        .custom-checkbox.active { background-color: var(--accent); }
+        .custom-checkbox.active::after { content: "✓"; color: white; font-size: 0.8rem; }
+        .quote-left { font-size: 4rem; color: var(--accent); opacity: 0.2; line-height: 0; position: absolute; top: 2rem; left: 1rem; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Меню навигации -->
+   <div id="mobile-menu" class="fixed inset-0 z-50 hidden bg-[#fdfaf6] p-8 overflow-y-auto no-scrollbar">
+        <div class="flex justify-between items-center mb-12 text-[#2d4a3e]">
+            <span class="serif text-2xl font-bold">Оглавление</span>
+            <button onclick="toggleMenu()" class="p-2 text-3xl text-gray-400">&times;</button>
+        </div>
+        <nav class="space-y-1">
+            <a href="#intro" onclick="toggleMenu()" class="block py-3 border-b border-gray-100 font-medium text-[#2d4a3e] hover:text-accent transition">Вступление</a>
+            <a href="#ch1" onclick="toggleMenu()" class="block py-3 border-b border-gray-100 font-medium text-[#2d4a3e] hover:text-accent transition">Глава 1. Анатомия тишины</a>
+            <a href="#ch2" onclick="toggleMenu()" class="block py-3 border-b border-gray-100 font-medium text-[#2d4a3e] hover:text-accent transition">Глава 2. Невидимые тени</a>
+            <a href="#ch3" onclick="toggleMenu()" class="block py-3 border-b border-gray-100 font-medium text-[#2d4a3e] hover:text-accent transition">Глава 3. Искусство малых искр</a>
+            <a href="#ch4" onclick="toggleMenu()" class="block py-3 border-b border-gray-100 font-medium text-[#2d4a3e] hover:text-accent transition">Глава 4. Мосты из слов</a>
+            <a href="#ch5" onclick="toggleMenu()" class="block py-3 border-b border-gray-100 font-medium text-[#2d4a3e] hover:text-accent transition">Глава 5. Ремонт зеркала</a>
+            <a href="#ch6" onclick="toggleMenu()" class="block py-3 border-b border-gray-100 font-medium text-[#2d4a3e] hover:text-accent transition">Глава 6. Программа «Оттепель»</a>
+            <a href="#ch7" onclick="toggleMenu()" class="block py-3 border-b border-gray-100 font-medium text-[#2d4a3e] hover:text-accent transition">Глава 7. Знаки жизни</a>
+            
+            <div class="pt-8 pb-2 text-[10px] uppercase tracking-[0.2em] text-accent font-black">Бонусные материалы</div>
+            <a href="#bonus-husband" onclick="toggleMenu()" class="block py-3 border-b border-gray-100 font-medium text-green-700 hover:text-green-900 transition italic">10 ошибок мужа</a>
+            <a href="#bonus-wife" onclick="toggleMenu()" class="block py-3 border-b border-gray-100 font-medium text-amber-700 hover:text-amber-900 transition italic">10 ошибок жены</a>
+        </nav>
+        
+        <div class="mt-12 text-center">
+            <p class="text-[10px] text-gray-400 uppercase tracking-widest">© 2026 semya_islam</p>
+        </div>
+    </div>
+<div id="login-overlay" class="fixed inset-0 z-[100] bg-[#fdfaf6] flex items-center justify-center px-6">
+        <div class="max-w-md w-full text-center">
+            <div class="inline-block px-4 py-1 border border-accent text-accent text-[10px] tracking-[0.3em] uppercase mb-8 rounded-full font-black">доступ ограничен</div>
+            <h2 class="text-4xl serif text-[#2d4a3e] mb-4">Близость по Сунне</h2>
+            <p class="text-gray-500 mb-8 italic serif">Пожалуйста, введите персональный код доступа, полученный после оплаты</p>
+            
+            <div class="space-y-4">
+                <input type="password" id="pass-input" placeholder="Введите код" 
+                       class="w-full px-6 py-4 rounded-full border border-gray-200 focus:outline-none focus:border-accent bg-white transition-all text-center tracking-widest">
+                <button onclick="checkPass()" 
+                        class="w-full py-4 bg-[#2d4a3e] text-white rounded-full font-bold hover:bg-[#1f332a] transition-all shadow-lg">
+                    Войти в гид
+                </button>
+                <p id="error-msg" class="text-red-400 text-xs hidden uppercase tracking-widest font-bold">Неверный код доступа</p>
+            </div>
+            
+            <p class="mt-12 text-[10px] text-gray-400 uppercase tracking-widest">Если у вас нет кода, свяжитесь с автором: <br> <span class="text-accent">@semya_islam</span></p>
+        </div>
+    </div>
+
+    <script>
+        // ЗДЕСЬ ТВОЙ ПАРОЛЬ (можешь поменять на любой другой)
+        const SECRET_WORD = 'AMN-7K2B-9XP4-R1Q8'; 
+
+       function checkPass() {
+            const input = document.getElementById('pass-input').value;
+            const error = document.getElementById('error-msg');
+            const overlay = document.getElementById('login-overlay');
+            const content = document.getElementById('protected-content');
+
+            if (input === SECRET_WORD) {
+                overlay.style.display = 'none';
+                content.classList.remove('hidden');
+                // Сохраняем вход в браузере, чтобы не вводить пароль каждый раз
+                localStorage.setItem('guide_access', 'true');
+            } else {
+                error.classList.remove('hidden');
+                document.getElementById('pass-input').classList.add('border-red-200');
+            }
+        }
+
+        // Проверка при загрузке: если уже входил — пускаем сразу
+        window.onload = function() {
+            if (localStorage.getItem('guide_access') === 'true') {
+                document.getElementById('login-overlay').style.display = 'none';
+                document.getElementById('protected-content').classList.remove('hidden');
+            }
+        }
+    </script>
+
+    <!-- Шапка -->
+    <header class="glass-nav fixed top-0 w-full z-40">
+        <div class="max-w-4xl mx-auto px-6 h-16 flex justify-between items-center">
+            <div class="serif text-lg font-bold tracking-tight text-[#2d4a3e]">semya_islam</div>
+            <button onclick="toggleMenu()" class="flex items-center space-x-2 text-[10px] uppercase tracking-[0.2em] font-black text-accent">
+                <span>Меню</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </header>
+<div id="protected-content" class="hidden">
+    <main class="pt-24 pb-20 max-w-2xl mx-auto px-6">
+
+        <!-- Обложка -->
+        <section id="hero" class="text-center mb-32 py-16">
+            <div class="inline-block px-5 py-1.5 border border-accent text-accent text-[10px] tracking-[0.3em] uppercase mb-10 rounded-full font-black">эксклюзивный материал</div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-10 text-[#2d4a3e] leading-[1.1]">Близость по Сунне</h1>
+            <p class="text-xl text-gray-500 serif italic mb-12 max-w-sm mx-auto">Практический гид по бережному возвращению тепла в ваш дом</p>
+            <div class="w-12 h-0.5 bg-accent mx-auto"></div>
+        </section>
+
+        <!-- ВСТУПЛЕНИЕ -->
+        <section id="intro" class="mb-32 scroll-mt-24">
+            <h2 class="text-3xl serif text-[#2d4a3e] mb-10 relative inline-block">Вступление: Аманат сердца<div class="absolute -bottom-2 left-0 w-12 h-0.5 bg-accent"></div></h2>
+            <div class="prose text-gray-700">
+                <p>Семейная жизнь — это не только тихая гавань, но и пространство, где неизбежно наступает усталость, недопонимание и холод. Часто бывает так, что супруги продолжают жить под одной крышей, исправно выполнять свои обязанности и заботиться о детях, но при этом чувствуют, что между ними выросла невидимая стена. Разговоры становятся короткими, раздражение появляется быстрее, а желание делиться тем, что внутри, постепенно уменьшается.</p>
+                <p>Многие в такие моменты думают, что это признак конца чувств. Кто-то начинает обвинять себя, кто-то — второго супруга, кто-то просто смиряется, считая, что «у всех так». Однако охлаждение в отношениях — это не всегда признак их разрушения. Чаще всего это сигнал: вашей семье нужно <strong>новое внимание</strong>, иная глубина понимания и осознанные действия.</p>
+                <p>В исламской традиции брак — это не просто социальный контракт, это милость и <strong>аманат</strong> (доверенное на хранение), за который мы несем ответственность перед Всевышним. Пророк ﷺ учил нас, что мягкость украшает любое дело. Его жизнь была примером того, как даже великий лидер находил время «быть на службе у своей семьи», проявляя нежность, слушая их и поддерживая эмоциональную связь.</p>
+            </div>
+            <div class="dua-box p-8 mt-12 rounded-r-2xl">
+                <p class="text-[10px] font-black text-accent uppercase tracking-widest mb-4">Намерение (Нийя)</p>
+                <p class="text-gray-800 font-medium leading-relaxed italic">«Я читаю этот гид не ради того, чтобы найти ошибки у своего супруга, а ради того, чтобы самому стать ключом к возвращению милости в наш дом».</p>
+            </div>
+        </section>
+
+        <!-- ГЛАВА 1 -->
+        <section id="ch1" class="mb-32 scroll-mt-24 border-t border-gray-100 pt-16">
+            <span class="text-accent text-[10px] font-black tracking-widest uppercase block mb-4">Глава 1</span>
+            <h2 class="text-4xl serif text-[#2d4a3e] mb-10 leading-snug">Анатомия тишины: Почему уходит тепло?</h2>
+            <div class="prose text-gray-700">
+                <p>Близость в браке редко рушится от одного удара. Чаще она тает, как весенний снег — незаметно, капля за каплей, пока однажды вы не просыпаетесь в доме, где вместо уютного тепла поселился вежливый холод. Вы продолжаете делить быт, ужинать за одним столом и обсуждать планы, но из отношений исчезло главное — <strong>ощущение, что вас «видят» и ценят</strong>.</p>
+                
+                <h3 class="serif text-xl text-[#2d4a3e] mt-10 mb-4 font-bold tracking-tight">Феномен «привыкания»</h3>
+                <p>Существует психологический термин — <strong>гедонистическая адаптация</strong>. Это механизм нашего мозга, при котором мы со временем начинаем воспринимать даже самое великое благо как нечто само собой разумеющееся. В первые годы брака каждое внимание вызывает трепет, но спустя годы мы привыкаем к человеку и перестаем вкладывать усилия в поддержание эмоциональной связи. Отношения переходят в режим «автопилота».</p>
+                
+                <div class="case-study p-8 my-12 shadow-sm border border-gray-50 relative">
+                    <span class="quote-left font-serif">“</span>
+                    <h4 class="font-bold text-[#2d4a3e] mb-4">История Самира и Амины</h4>
+                    <p class="text-sm italic leading-relaxed text-gray-600">Они прожили вместе 8 лет. У них было всё: достаток, здоровые дети, уважение родственников. Но Самир всё чаще оставался «внутри себя», приходя домой. Он выполнял все просьбы, покупал продукты, чинил сломанное, но его взгляд всегда был направлен в экран телефона. Амина пыталась делиться своими мыслями, но видя его отстраненность, со временем просто замолчала. Так в их доме поселилась Тишина дистанции. Не из-за скандалов, а из-за отсутствия живого участия.</p>
+                </div>
+
+                <h3 class="serif text-xl text-[#2d4a3e] mt-10 mb-4 font-bold tracking-tight">Духовный корень проблемы</h3>
+                <p>Пророк Мухаммад ﷺ, несмотря на колоссальную нагрузку лидера уммы, никогда не был «функциональным» мужем. Он находил время соревноваться в беге с Аишей (ра), помогал своим женам в домашних делах и, что самое важное, <strong>слушал их рассказы</strong>, не перебивая и проявляя искренний интерес. Качество вашего поклонения в мечети неразрывно связано с тем, насколько мягким и внимательным вы остаетесь за закрытыми дверями своего дома. Помните: сердце супруга — это тоже территория вашего джихада за счастье и покой.</p>
+            </div>
+
+            <div class="bg-white p-10 rounded-3xl border border-gray-100 mt-12 shadow-sm">
+                <h3 class="serif text-xl text-[#2d4a3e] mb-6 italic text-center">Светофор близости</h3>
+                <p class="text-[10px] text-gray-400 mb-8 uppercase tracking-[0.2em] font-black text-center">Проанализируйте ваше состояние прямо сейчас:</p>
+                <div class="space-y-6">
+                    <div class="flex items-start space-x-4 cursor-pointer group" onclick="toggleCheck(this)">
+                        <div class="custom-checkbox mt-1"></div>
+                        <p class="text-sm text-gray-600 leading-snug group-hover:text-gray-900 transition">Мы обсуждаем только быт, счета и логистику детей, почти не говоря о чувствах или мечтах.</p>
+                    </div>
+                    <div class="flex items-start space-x-4 cursor-pointer group" onclick="toggleCheck(this)">
+                        <div class="custom-checkbox mt-1"></div>
+                        <p class="text-sm text-gray-600 leading-snug group-hover:text-gray-900 transition">Вечером мы можем сидеть в одной комнате часами, но каждый находится в своем цифровом мире.</p>
+                    </div>
+                    <div class="flex items-start space-x-4 cursor-pointer group" onclick="toggleCheck(this)">
+                        <div class="custom-checkbox mt-1"></div>
+                        <p class="text-sm text-gray-600 leading-snug group-hover:text-gray-900 transition">Любой разговор о наших отношениях вызывает у меня (или у супруга) мгновенное раздражение или желание уйти от темы.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ch2" class="mb-32 scroll-mt-24 border-t border-gray-100 pt-16">
+            <span class="text-accent text-[10px] font-black tracking-widest uppercase block mb-4">Глава 2</span>
+            <h2 class="text-4xl serif text-[#2d4a3e] mb-10 leading-snug">Невидимые тени: Ошибки, крадущие покой</h2>
+            <div class="prose text-gray-700">
+                <p>Когда в отношениях появляется дистанция, мы редко замечаем, что сами понемногу усиливаем её. Обычно никто специально не хочет разрушать близость; мы просто начинаем реагировать на усталость, разочарование или боль так, как привыкли: закрываемся, защищаемся или нападаем. Эти действия — как тени: они незаметны вначале, но постепенно заслоняют собой весь свет в доме.</p>
+
+                <h3 class="serif text-xl text-[#2d4a3e] mt-10 mb-4 font-bold tracking-tight">1. Молчаливое накопление (Копилка обид)</h3>
+                <p>Одна из самых разрушительных ошибок — долго терпеть то, что ранит, в надежде, что ситуация изменится сама или супруг однажды «всё поймёт» без лишних слов. Психологи называют это <strong>пассивной агрессией</strong>. Внутри вас растёт ядовитое напряжение, которое со временем превращается в холодные интонации, сухие ответы и раздражение по малейшему поводу. Вы думаете, что «сохраняете мир» своим молчанием, но на самом деле вы строите стену из невысказанных слов.</p>
+
+                <div class=" p-8 my-10 shadow-sm border border-gray-50">
+                    <h4 class="font-bold text-[#2d4a3e] mb-4">Механика «тихого взрыва»</h4>
+                    <p class="text-sm italic leading-relaxed text-gray-600">Когда один из супругов ожидает, что его поймут без объяснений, но не получает этого, он начинает неосознанно транслировать холод. Второй человек при этом может даже не подозревать о причине, чувствует лишь необъяснимую отчужденность и начинает отдаляться в ответ, чтобы защитить себя. Так рождается замкнутый круг одиночества вдвоем.</p>
+                </div>
+
+                <h3 class="serif text-xl text-[#2d4a3e] mt-10 mb-4 font-bold tracking-tight">2. Язык критики вместо языка просьб</h3>
+                <p>Когда нам не хватает внимания или поддержки, мы часто выражаем это через упрёки: «Ты никогда меня не слушаешь», «Тебе всё равно на этот дом», «Ты вечно занят(а) своими делами». Регулярная критика воспринимается мозгом партнера как <strong>прямая угроза</strong>. В ответ человек либо нападает в ответ, либо эмоционально «замуровывается», переставая реагировать вообще. Близость не терпит прокурорского тона; она расцветает там, где вместо обвинений звучат просьбы о помощи.</p>
+
+                <h3 class="serif text-xl text-[#2d4a3e] mt-10 mb-4 font-bold tracking-tight">3. Ловушка сравнения (Фантомный идеал)</h3>
+                <p>Сравнение своей семьи с «картинками» из социальных сетей или жизнями знакомых — это яд для благодарности. Мы сравниваем свою реальную жизнь, полную быта и усталости, с чужим отфильтрованным фасадом. Это убивает <strong>баракат</strong> (благодать) и лишает нас способности замечать те добрые качества, которые есть в нашем супруге здесь и сейчас. Никто не может конкурировать с выдуманным идеалом.</p>
+
+                <div class="dua-box p-8 mt-12 rounded-r-2xl border-l-4 border-accent">
+                    <p class="text-[10px] font-black text-accent uppercase tracking-widest mb-4">Мудрость Сунны</p>
+                    <p class="text-gray-800 font-medium leading-relaxed italic">Посланник Аллаха ﷺ предостерегал нас от гнева. Он ﷺ никогда не критиковал еду, если она ему не нравилась, и никогда не оскорблял своих близких. Он понимал: слово, сказанное в гневе, может разрушить доверие, которое строилось годами. Мягкость — это не слабость, а величайшая сила в управлении сердцем другого человека.</p>
+                </div>
+
+                <h3 class="serif text-xl text-[#2d4a3e] mt-10 mb-4 font-bold tracking-tight">4. Цифровое одиночество</h3>
+                <p>В современном мире телефон стал главной стеной между сердцами. Когда один пытается начать разговор, а второй продолжает листать ленту, мозг первого получает сигнал: «То, что в этом экране, важнее тебя». Повторение этой ситуации сотни раз создает дистанцию, которую потом крайне сложно преодолеть одними словами. Близость требует физического и ментального <strong>присутствия</strong>.</p>
+            </div>
+
+            <div class="bg-white p-10 rounded-3xl border border-gray-100 mt-12 shadow-sm">
+                <h3 class="serif text-xl text-[#2d4a3e] mb-6 italic text-center">Осознание — первый шаг</h3>
+                <p class="text-sm text-gray-600 leading-relaxed text-center">Большинство этих ошибок совершаются не из злого намерения, а от накопленной усталости. Но заметив их, вы уже лишаете эти «тени» силы. Даже небольшое изменение в интонации сегодня может стать началом большой оттепели завтра.</p>
+            </div>
+        </section>
+        <section id="ch3" class="mb-32 scroll-mt-24 border-t border-gray-100 pt-16">
+            <span class="text-accent text-[10px] font-black tracking-widest uppercase block mb-4">Глава 3</span>
+            <h2 class="text-4xl serif text-[#2d4a3e] mb-10 leading-snug">
+                Искусство малых искр: С чего начинается возвращение
+                <div class="absolute -bottom-2 left-0 w-12 h-0.5 bg-accent"></div>
+            </h2>
+            <div class="prose text-gray-700">
+                <p>Когда в доме надолго поселяется холод, кажется, что для перемен нужны грандиозные события: долгий и тяжелый разговор, резкая смена обстановки или дорогой подарок. Но практика показывает: близость возвращается не через разовые «подвиги», а через крошечные, почти незаметные, но ежедневные действия. Это и есть <strong>«искусство малых искр»</strong>. Если вы не можете сразу разжечь большой костер любви, начните с одной маленькой спички.</p>
+
+                <h3 class="serif text-xl text-[#2d4a3e] mt-10 mb-4 font-bold tracking-tight">1. Принцип личной инициативы (Ихсан)</h3>
+                <p>Самый сложный барьер на этом этапе — наше собственное эго. В состоянии обиды нам кажется, что проявить мягкость первым — значит признать поражение или показать слабость. «Почему я должен (должна) стараться, если он(а) ведет себя так?» — этот вопрос убил тысячи семей. </p>
+                <p>В исламской традиции инициатива в добре — это признак сильного и благородного сердца. Это и есть <strong>Ихсан</strong> — стремление делать лучшее ради Всевышнего, не ожидая мгновенной отдачи. Ваша задача сейчас — не «переделать» супруга, а стать тем, кто первым изменит климат в доме. Помните: один человек не может вести войну, если второй выбрал мир.</p>
+
+                <div class=" p-8 my-10 shadow-sm border border-gray-100 relative">
+                    <h4 class="font-bold text-[#2d4a3e] mb-4">Техника «Пять минут чистого присутствия»</h4>
+                    <p class="text-sm italic leading-relaxed text-gray-600">Ежедневно выделяйте 5–10 минут, когда вы откладываете телефоны и просто находитесь в одном пространстве с супругом(ой). Это не время для обсуждения проблем, долгов или детей. Это время «безопасного присутствия». Можно просто выпить чаю или обсудить что-то нейтральное и приятное. Вашему партнеру нужно снова привыкнуть к тому, что общение с вами — это не всегда критика или бытовые поручения.</p>
+                </div>
+
+                <h3 class="serif text-xl text-[#2d4a3e] mt-10 mb-4 font-bold tracking-tight">2. Магия мягкого тона и взгляда</h3>
+                <p>Мы часто не замечаем, насколько «колючим» становится наш образ в глазах близкого человека. Посланник Аллаха ﷺ напоминал нам, что мягкость украшает всё, к чему она прикасается. Физиологически мягкий тон голоса и расслабленный взгляд подают сигнал в мозг партнера: «Ты в безопасности, на тебя не нападают». Это единственный способ заставить человека опустить «щиты» и начать слушать. Попробуйте осознанно снизить громкость и добавить теплоты в обычные фразы: «как прошел твой день?», «спасибо за заботу».</p>
+
+                <h3 class="serif text-xl text-[#2d4a3e] mt-10 mb-4 font-bold tracking-tight">3. Сила признательности (Шукр)</h3>
+                <p>Благодарность — это самый мощный антидот против привыкания. Начните вслух замечать то, что супруг(а) делает «по умолчанию». Работа, порядок, вкусный ужин, забранные из сада дети — за каждым этим действием стоит труд. В исламе благодарность людям неразрывно связана с благодарностью Аллаху. Когда человек чувствует, что его усилия видят и ценят, у него появляется ресурс и желание делать больше. Критика закрывает сердце, а искренняя признательность — открывает его.</p>
+
+                <div class="dua-box p-8 mt-12 rounded-r-2xl border-l-4 border-accent bg-amber-50/20">
+                    <p class="text-[10px] font-black text-accent uppercase tracking-widest mb-4">Духовный ориентир</p>
+                    <p class="text-gray-800 font-medium leading-relaxed italic text-center">«Тот, кто не благодарит людей, не благодарит Аллаха». Попробуйте сегодня найти три повода для благодарности. Даже если вам кажется, что это обычная обязанность вашего партнера, скажите: «Я ценю, что ты это делаешь». Эти слова стоят дороже золота в момент холода.</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-10 rounded-3xl border border-gray-100 mt-12 shadow-sm text-center">
+                <h3 class="serif text-xl text-[#2d4a3e] mb-6 italic">Практика дня</h3>
+                <p class="text-sm text-gray-600 leading-relaxed mb-6">Сегодня вечером, когда ваш супруг(а) вернется домой, встретьте его (её) не списком дел, а искренней улыбкой и вопросом о состоянии. Просто послушайте ответ, не перебивая и не давая советов. Дайте человеку почувствовать, что его <strong>ждут</strong>.</p>
+            </div>
+        </section>
+
+
+   <section id="ch4" class="mb-32 scroll-mt-24 border-t border-gray-100 pt-16">
+            <span class="text-accent text-[10px] font-black tracking-widest uppercase block mb-4">Глава 4</span>
+            <h2 class="text-4xl serif text-[#2d4a3e] mb-10 leading-snug">
+                Мосты из слов: Сценарии сближения
+                <div class="absolute -bottom-2 left-0 w-12 h-0.5 bg-accent"></div>
+            </h2>
+            
+            <div class="prose text-gray-700 mb-12">
+                <p>Самый высокий барьер в отношениях — это не отсутствие любви, а страх первого слова. Когда между супругами вырастает стена тишины, каждый ждёт, что другой первым «сломает лёд». Мы боимся, что наше искреннее признание встретит холод, насмешку или новую порцию обвинений. В итоге тишина становится привычкой, а привычка — законом.</p>
+                
+                <h3 class="serif text-xl text-[#2d4a3e] mt-10 mb-4 font-bold tracking-tight">Психология «Я-сообщений»</h3>
+                <p>Главная причина, по которой наши попытки поговорить заканчиваются ссорой — это использование обвинительного «ТЫ». «Ты вечно молчишь», «Ты не обращаешь на меня внимания». Мозг партнёра мгновенно считывает это как атаку и включает режим обороны. Секрет «мостов из слов» заключается в переходе на <strong>«Я-сообщения»</strong>. Говорите о своей боли, о своей нехватке тепла, о своём желании быть ближе. Против чужой уязвимости невозможно воевать.</p>
+
+                <p>Ниже представлены проверенные сценарии. Это не просто фразы, это ключи, которые открывают закрытые двери сердец. Выбирайте тот, который больше всего откликается вашей ситуации.</p>
+                <p class="text-sm italic text-gray-500"></p>
+            </div>
+
+            <div class="space-y-6">
+                <div class="scenario-card p-8 rounded-3xl cursor-pointer border border-gray-100 hover:shadow-lg transition-all" onclick="copyText('Я в последнее время чувствую, что между нами выросла какая-то невидимая стена. Мне от этого очень одиноко и тревожно. Я не хочу искать виноватых, я просто очень скучаю по нашему теплу. Давай попробуем сегодня просто побыть рядом?')">
+                    <div class="flex justify-between items-start mb-4">
+                        <p class="text-[10px] text-accent font-black uppercase tracking-widest">Мягкое открытие (Для атмосферы холода)</p>
+                        <span class="copy-btn">N1</span>
+                    </div>
+                    <p class="text-gray-800 serif text-lg leading-relaxed italic">«Я в последнее время чувствую, что между нами выросла какая-то невидимая стена. Мне от этого очень одиноко и тревожно. Я не хочу искать виноватых, я просто очень скучаю по нашему теплу. Давай попробуем сегодня просто побыть рядом?»</p>
+                </div>
+
+                <div class="scenario-card p-8 rounded-3xl cursor-pointer border border-gray-100 hover:shadow-lg transition-all" onclick="copyText('Мне кажется, мы стали больше жить как соседи, чем как близкие люди. Мы обсуждаем дела, детей и быт, но почти перестали видеть друг друга. Мне очень не хватает тебя настоящего. Я ценю всё, что ты делаешь, и хочу вернуть нашу душевную близость.')">
+                    <div class="flex justify-between items-start mb-4">
+                        <p class="text-[10px] text-accent font-black uppercase tracking-widest">Когда отношения стали механическими</p>
+                        <span class="copy-btn">N2</span>
+                    </div>
+                    <p class="text-gray-800 serif text-lg leading-relaxed italic">«Мне кажется, мы стали больше жить как соседи, чем как близкие люди. Мы обсуждаем дела, детей и быт, но почти перестали видеть друг друга. Мне очень не хватает тебя настоящего. Я ценю всё, что ты делаешь, и хочу вернуть нашу душевную близость».</p>
+                </div>
+
+                <div class="scenario-card p-8 rounded-3xl cursor-pointer border border-gray-100 hover:shadow-lg transition-all" onclick="copyText('Я осознаю, что в последнее время я мог(ла) быть слишком резким(ой) или закрытым(ой). Наверное, это от усталости, но это не оправдание. Я хочу, чтобы наш дом был местом покоя, а не напряжения. Давай попробуем сегодня обнулиться?')">
+                    <div class="flex justify-between items-start mb-4">
+                        <p class="text-[10px] text-accent font-black uppercase tracking-widest">Признание своей доли (Разрыв дистанции)</p>
+                        <span class="copy-btn">N3</span>
+                    </div>
+                    <p class="text-gray-800 serif text-lg leading-relaxed italic">«Я осознаю, что в последнее время я мог(ла) быть слишком резким(ой) или закрытым(ой). Наверное, это от усталости, но это не оправдание. Я хочу, чтобы наш дом был местом покоя, а не напряжения. Давай попробуем сегодня обнулиться?»</p>
+                </div>
+
+                <div class="scenario-card p-8 rounded-3xl cursor-pointer border border-gray-100 hover:shadow-lg transition-all" onclick="copyText('Я очень ценю, как много ты трудишься ради нашей семьи. Но иногда мне кажется, что за всеми этими заботами мы теряем самое главное — друг друга. Можно я сегодня просто побуду с тобой рядом, без телефонов и обсуждения проблем?')">
+                    <div class="flex justify-between items-start mb-4">
+                        <p class="text-[10px] text-accent font-black uppercase tracking-widest">Просьба о времени (Для занятых супругов)</p>
+                        <span class="copy-btn">N4</span>
+                    </div>
+                    <p class="text-gray-800 serif text-lg leading-relaxed italic">«Я очень ценю, как много ты трудишься ради нашей семьи. Но иногда мне кажется, что за всеми этими заботами мы теряем самое главное — друг друга. Можно я сегодня просто побуду с тобой рядом, без телефонов и обсуждения проблем?»</p>
+                </div>
+            </div>
+
+            <div class="prose text-gray-700 mt-16">
+                <p>Важно помнить: реакция супруга может быть не мгновенной. Если человек долго находился в «режиме защиты», ему нужно время, чтобы поверить в вашу искренность. Не ждите, что после одной фразы всё изменится. Но знайте — <strong>одно доброе слово способно запустить процесс исцеления</strong>, который не под силу годам молчания.</p>
+                
+                <div class="dua-box p-8 mt-12 rounded-r-2xl border-l-4 border-accent bg-amber-50/20">
+                    <p class="text-[10px] font-black text-accent uppercase tracking-widest mb-4">Духовный фундамент</p>
+                    <p class="text-gray-800 font-medium leading-relaxed italic">Всевышний говорит в Коране: «И говорите людям доброе». В другом аяте благое слово сравнивается с прекрасным деревом, корень которого прочен, а ветви уходят в небо. Каждая ваша попытка заговорить мягко — это посадка такого дерева в саду вашей вечной жизни.</p>
+                </div>
+            </div>
+        </section>
+
+ <section id="ch5" class="mb-32 scroll-mt-24 border-t border-gray-100 pt-16">
+            <span class="text-accent text-[10px] font-black tracking-widest uppercase block mb-4">Глава 5</span>
+            <h2 class="text-4xl serif text-[#2d4a3e] mb-10 leading-snug">
+                Ремонт зеркала: Искусство примирения
+                <div class="absolute -bottom-2 left-0 w-12 h-0.5 bg-accent"></div>
+            </h2>
+            
+            <div class="prose text-gray-700 mb-12">
+                <p>Разногласия в браке — это не признак того, что вы «не подходите друг другу». Это естественное столкновение двух разных миров. Однако ссора — это как трещина на зеркале: если её не заделать вовремя, она пойдёт дальше. Самая большая опасность не в самом конфликте, а в том <strong>холодном молчании</strong>, которое наступает после.</p>
+                
+                <h3 class="serif text-xl text-[#2d4a3e] mt-10 mb-4 font-bold tracking-tight">Ловушка «права на молчание»</h3>
+                <p>Часто после ссоры один из супругов (а иногда и оба) уходит в глухую оборону. Молчание кажется способом наказать партнёра или защитить себя. Но в исламской традиции игнорирование брата по вере дольше трёх дней порицаемо, а в браке это и вовсе разрушительно. Молчание не решает проблему, оно лишь даёт время обиде пустить корни глубже. Примирение — это не проигрыш, это акт мужества и победа над собственным эго (нафсом).</p>
+                
+                <div class=" p-8 my-10 shadow-sm border border-gray-50 relative">
+                    <span class="quote-left font-serif">“</span>
+                    <h4 class="font-bold text-[#2d4a3e] mb-4">Кто в выигрыше?</h4>
+                    <p class="text-sm italic leading-relaxed text-gray-600">Шайтан радуется разводу больше, чем любому другому греху. Ссора между мужем и женой — это его поле боя. Когда вы выбираете продолжать молчать и «дуться», вы играете на его стороне. Сделать шаг к примирению первым — значит забрать инициативу у того, кто хочет разрушить ваш дом.</p>
+                </div>
+
+                <h3 class="serif text-xl text-[#2d4a3e] mt-10 mb-4 font-bold tracking-tight">Алгоритм «мягкого возвращения»</h3>
+                <p>Чтобы примирение было настоящим, а не просто «заметанием мусора под ковёр», важно соблюдать последовательность:</p>
+                <ul class="list-disc pl-5 space-y-4 text-sm leading-relaxed">
+                    <li><strong>Охлаждение:</strong> Не пытайтесь говорить, пока пульс выше 100 ударов в минуту. Сделайте омовение. Физическая чистота помогает успокоить внутренний пожар.</li>
+                    <li><strong>Фокус на связи, а не на правоте:</strong> Спросите себя: «Я хочу быть правым или я хочу быть счастливым?»</li>
+                    <li><strong>Отсутствие прошлого:</strong> Никогда не вспоминайте ошибки пятилетней давности. Решайте только тот вопрос, который возник сегодня.</li>
+                </ul>
+            </div>
+
+            <div class="space-y-6">
+                <p class="text-sm italic text-gray-500 mb-4">Сценарии для тех, кому сложно начать:</p>
+                
+                <div class="scenario-card p-8 rounded-3xl cursor-pointer border border-gray-100 hover:shadow-lg transition-all" onclick="copyText('Мне очень тяжело от того, что между нами сейчас происходит. Эта тишина меня ранит. Я не хочу искать виноватых, я просто хочу, чтобы мы снова были в порядке. Давай поговорим?')">
+                    <div class="flex justify-between items-start mb-4">
+                        <p class="text-[10px] text-accent font-black uppercase tracking-widest">Искренность вместо защиты</p>
+                        <span class="copy-btn">N1</span>
+                    </div>
+                    <p class="text-gray-800 serif text-lg leading-relaxed italic">«Мне очень тяжело от того, что между нами сейчас происходит. Эта тишина меня ранит. Я не хочу искать виноватых, я просто хочу, чтобы мы снова были в порядке. Давай поговорим?»</p>
+                </div>
+
+                <div class="scenario-card p-8 rounded-3xl cursor-pointer border border-gray-100 hover:shadow-lg transition-all" onclick="copyText('Я осознаю, что в порыве гнева сказал(а) вещи, которые тебя задели. Мне жаль, что я не сдержался(ась). Твои чувства важны для меня, и я хочу это исправить.')">
+                    <div class="flex justify-between items-start mb-4">
+                        <p class="text-[10px] text-accent font-black uppercase tracking-widest">Признание ответственности</p>
+                        <span class="copy-btn">N2</span>
+                    </div>
+                    <p class="text-gray-800 serif text-lg leading-relaxed italic">«Я осознаю, что в порыве гнева сказал(а) вещи, которые тебя задели. Мне жаль, что я не сдержался(ась). Твои чувства важны для меня, и я хочу это исправить».</p>
+                </div>
+
+                <div class="scenario-card p-8 rounded-3xl cursor-pointer border border-gray-100 hover:shadow-lg transition-all" onclick="copyText('Давай не будем позволять этой ссоре красть наш покой. Я ценю тебя и наш брак гораздо больше, чем это разногласие. Давай просто обнимемся и попробуем начать этот вечер заново?')">
+                    <div class="flex justify-between items-start mb-4">
+                        <p class="text-[10px] text-accent font-black uppercase tracking-widest">Предложение «обнуления»</p>
+                        <span class="copy-btn">N3</span>
+                    </div>
+                    <p class="text-gray-800 serif text-lg leading-relaxed italic">«Давай не будем позволять этой ссоре красть наш покой. Я ценю тебя и наш брак гораздо больше, чем это разногласие. Давай просто обнимемся и попробуем начать этот вечер заново?»</p>
+                </div>
+            </div>
+
+            <div class="dua-box p-8 mt-12 rounded-r-2xl border-l-4 border-accent bg-green-50/20">
+                <p class="text-[10px] font-black text-[#2d4a3e] uppercase tracking-widest mb-4">Обещание Пророка ﷺ</p>
+                <p class="text-gray-800 font-medium leading-relaxed italic">Посланник Аллаха ﷺ сказал: «Я гарантирую дом в окрестностях Рая тому, кто оставит спор, даже если он прав». Представь, какая награда ждёт того, кто первым протянет руку ради мира в семье.</p>
+            </div>
+        </section>
+
+<section id="ch6" class="mb-32 scroll-mt-24 border-t border-gray-100 pt-16">
+            <span class="text-accent text-[10px] font-black tracking-widest uppercase block mb-4">Глава 6</span>
+            <h2 class="text-3xl md:text-4xl serif text-[#2d4a3e] mb-10 leading-snug">
+                Семь дней осознанности: Программа «Оттепель»
+                <div class="absolute -bottom-2 left-0 w-12 h-0.5 bg-accent"></div>
+            </h2>
+            
+            <div class="prose text-gray-700 mb-12">
+                <p>Знания без практики — это просто информация, которая со временем забывается. Чтобы действительно изменить атмосферу в доме, нужно начать делать привычные вещи по-новому. Ниже — ваш пошаговый план на ближайшую неделю. Это не марафон на выживание, а путь бережного восстановления связи. Не пытайтесь сделать всё идеально, просто будьте последовательны.</p>
+                <p class="text-sm italic text-gray-500">Нажимайте на карточки дней, чтобы отмечать выполненные шаги:</p>
+            </div>
+
+            <div class="space-y-6">
+                <div class="flex items-start space-x-6 p-8 bg-white rounded-3xl border border-gray-100 cursor-pointer hover:border-accent transition-all group shadow-sm" onclick="toggleCheck(this)">
+                    <div class="custom-checkbox mt-1"></div>
+                    <div class="flex-1">
+                        <p class="text-xs font-black text-accent uppercase tracking-[0.2em] mb-2">День 1: Пост языка (Zero Criticism)</p>
+                        <p class="text-gray-800 font-bold serif text-lg mb-3">Никакой критики и претензий</p>
+                        <p class="text-sm text-gray-600 leading-relaxed">Сегодня ваш джихад — это молчание там, где хочется упрекнуть. Весь день удерживайтесь от любых замечаний, критики или «исправления» супруга(и). Даже если вам кажется, что вы правы. Дайте дому отдохнуть от напряжения. Помните: один день тишины может сделать для отношений больше, чем месяц споров.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-6 p-8 bg-white rounded-3xl border border-gray-100 cursor-pointer hover:border-accent transition-all group shadow-sm" onclick="toggleCheck(this)">
+                    <div class="custom-checkbox mt-1"></div>
+                    <div class="flex-1">
+                        <p class="text-xs font-black text-accent uppercase tracking-[0.2em] mb-2">День 2: Охота за добром</p>
+                        <p class="text-gray-800 font-bold serif text-lg mb-3">Активная благодарность (Шукр)</p>
+                        <p class="text-sm text-gray-600 leading-relaxed">Весь день ищите то, за что можно искренне поблагодарить супруга(у). Это может быть что-то привычное: работа, приготовленный ужин, забота о детях. Озвучьте это. В исламе благодарность людям напрямую связана с благодарностью Аллаху. Когда человек чувствует, что его труд ценят, его сердце начинает открываться.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-6 p-8 bg-white rounded-3xl border border-gray-100 cursor-pointer hover:border-accent transition-all group shadow-sm" onclick="toggleCheck(this)">
+                    <div class="custom-checkbox mt-1"></div>
+                    <div class="flex-1">
+                        <p class="text-xs font-black text-accent uppercase tracking-[0.2em] mb-2">День 3: Цифровой детокс</p>
+                        <p class="text-gray-800 font-bold serif text-lg mb-3">Чистое присутствие</p>
+                        <p class="text-sm text-gray-600 leading-relaxed">Вечером выделите минимум 40 минут, когда телефоны обоих супругов лежат в другой комнате. Просто побудьте рядом. Можно вместе попить чай или почитать книгу. Ваша цель — убрать «третьего лишнего» (экран) и вернуть ощущение того, что вы действительно находитесь друг с другом здесь и сейчас.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-6 p-8 bg-white rounded-3xl border border-gray-100 cursor-pointer hover:border-accent transition-all group shadow-sm" onclick="toggleCheck(this)">
+                    <div class="custom-checkbox mt-1"></div>
+                    <div class="flex-1">
+                        <p class="text-xs font-black text-accent uppercase tracking-[0.2em] mb-2">День 4: Милость в действии</p>
+                        <p class="text-gray-800 font-bold serif text-lg mb-3">Маленькая «Садака» внутри дома</p>
+                        <p class="text-sm text-gray-600 leading-relaxed">Сделайте что-то приятное для партнера без его просьбы. Принесите стакан воды, приготовьте его любимый кофе, помогите с делом, которое он обычно делает сам. Посланник Аллаха ﷺ помогал своим женам в домашних делах, показывая, что служение близким — это высшая форма благородства.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-6 p-8 bg-white rounded-3xl border border-gray-100 cursor-pointer hover:border-accent transition-all group shadow-sm" onclick="toggleCheck(this)">
+                    <div class="custom-checkbox mt-1"></div>
+                    <div class="flex-1">
+                        <p class="text-xs font-black text-accent uppercase tracking-[0.2em] mb-2">День 5: Мост понимания</p>
+                        <p class="text-gray-800 font-bold serif text-lg mb-3">Вопрос о состоянии</p>
+                        <p class="text-sm text-gray-600 leading-relaxed">Вечером задайте один вопрос: «Как ты себя чувствуешь в последнее время? О чем ты переживаешь?» И самое главное — просто выслушайте. Не давайте советов, не перебивайте, не защищайтесь. Дайте человеку пространство, чтобы его услышали. Быть услышанным — это почти то же самое, что быть любимым.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-6 p-8 bg-white rounded-3xl border border-gray-100 cursor-pointer hover:border-accent transition-all group shadow-sm" onclick="toggleCheck(this)">
+                    <div class="custom-checkbox mt-1"></div>
+                    <div class="flex-1">
+                        <p class="text-xs font-black text-accent uppercase tracking-[0.2em] mb-2">День 6: Корни любви</p>
+                        <p class="text-gray-800 font-bold serif text-lg mb-3">Совместное воспоминание</p>
+                        <p class="text-sm text-gray-600 leading-relaxed">Вспомните и обсудите вместе какой-то радостный момент из вашего прошлого: как вы познакомились, вашу свадьбу или смешную историю из путешествия. Переживание общего положительного опыта помогает мозгу «вспомнить», почему вы выбрали друг друга. Оживите ваши корни.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-6 p-8 bg-white rounded-3xl border border-gray-100 cursor-pointer hover:border-accent transition-all group shadow-sm" onclick="toggleCheck(this)">
+                    <div class="custom-checkbox mt-1"></div>
+                    <div class="flex-1">
+                        <p class="text-xs font-black text-accent uppercase tracking-[0.2em] mb-2">День 7: Закрепление фундамента</p>
+                        <p class="text-gray-800 font-bold serif text-lg mb-3">Диалог о будущем</p>
+                        <p class="text-sm text-gray-600 leading-relaxed">Поделитесь друг с другом тем, что за эту неделю вам понравилось больше всего. Поблагодарите партнера за его старания. Спросите: «Что из этого мы можем оставить в нашей жизни на постоянной основе?» Ваша цель — сделать эти малые шаги частью вашей новой семейной культуры.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dua-box p-10 mt-16 rounded-3xl border-l-4 border-accent bg-[#f1f5f2]/50 text-center">
+                <p class="text-gray-800 font-medium leading-relaxed italic">«Самые любимые дела перед Аллахом — те, что совершаются постоянно, даже если их мало». (Хадис). Пусть эта неделя станет началом вашего вечного сада любви и милости.</p>
+            </div>
+        </section>
+
+<section id="ch7" class="mb-32 scroll-mt-24 border-t border-gray-100 pt-16">
+            <span class="text-accent text-[10px] font-black tracking-widest uppercase block mb-4">Глава 7</span>
+            <h2 class="text-4xl serif text-[#2d4a3e] mb-10 leading-snug">
+                Знаки жизни: Как понять, что оттепель началась
+                <div class="absolute -bottom-2 left-0 w-12 h-0.5 bg-accent"></div>
+            </h2>
+            
+            <div class="prose text-gray-700 mb-12">
+                <p>Восстановление близости после долгого холода похоже на выздоровление после тяжелой болезни. Оно не происходит за одну ночь. Это процесс, в котором бывают и рывки вперед, и временные откаты назад. Важно не требовать от себя и партнера идеальных отношений сразу, а научиться замечать первые «подснежники» — малые признаки того, что лед тронулся.</p>
+                
+                <h3 class="serif text-xl text-[#2d4a3e] mt-10 mb-4 font-bold tracking-tight">1. Снижение «фонового шума»</h3>
+                <p>Первый признак — это уменьшение постоянного внутреннего напряжения. Когда вы заходите в дом или видите супруга(у), ваше тело больше не сжимается в ожидании упрека или конфликта. Постепенно исчезает потребность постоянно «быть начеку» и защищаться. Это состояние безопасности — фундамент, на котором начинает расти всё остальное.</p>
+
+                <h3 class="serif text-xl text-[#2d4a3e] mt-10 mb-4 font-bold tracking-tight">2. Возвращение любопытства</h3>
+                <p>В период холода мы перестаем интересоваться внутренним миром другого, сводя общение к бытовым функциям. Знаком оживления становится момент, когда вам искренне хочется узнать, о чем думает ваш партнер, что его радует или тревожит. Когда вопросы «Как ты?» или «Что ты думаешь об этом?» перестают быть формальностью и становятся выражением живого интереса.</p>
+
+                <div class=" p-8 my-10 shadow-sm border border-gray-50">
+                    <h4 class="font-bold text-[#2d4a3e] mb-4">Магия «безопасного молчания»</h4>
+                    <p class="text-sm italic leading-relaxed text-gray-600">Посмотрите, как вы проводите время в тишине. Если раньше молчание было тяжелым, давящим и «наказательным», то признак исцеления — это когда вы можете просто сидеть рядом, каждый занимаясь своим делом, и при этом чувствовать уютную связь. Способность молчать вместе без дискомфорта — один из высших уровней близости.</p>
+                </div>
+
+                <h3 class="serif text-xl text-[#2d4a3e] mt-10 mb-4 font-bold tracking-tight">3. Легкость в извинениях и принятии</h3>
+                <p>В «замороженных» отношениях признать ошибку — значит проиграть. В оживающих отношениях извинение становится инструментом заботы о чувствах другого. Если вы замечаете, что вам (или вашему супругу) стало легче сказать «извини, я был(а) не прав(а)», а другому стало легче это принять без злорадства — значит, ваша эмоциональная иммунная система восстановилась.</p>
+
+                <h3 class="serif text-xl text-[#2d4a3e] mt-10 mb-4 font-bold tracking-tight">4. Микро-моменты нежности</h3>
+                <p>Взгляд, задержавшийся на секунду дольше, случайное прикосновение, улыбка в ответ на шутку — эти мелочи стоят дороже длинных речей. Это сигналы, которые мозг посылает сердцу: «Ты мне дорог(а), ты всё еще мой (моя)». Именно из этих микро-доз внимания и складывается то, что мы называем семейным счастьем.</p>
+            </div>
+
+            <div class="dua-box p-10 mt-16 rounded-3xl border-l-4 border-accent bg-amber-50/20">
+                <h4 class="serif text-xl text-[#2d4a3e] mb-4">Заключительное слово</h4>
+                <p class="text-gray-800 font-medium leading-relaxed italic">Помните, что близость — это не пункт назначения, в который можно приехать и расслабиться. Это сад, который требует постоянного ухода. Но теперь у вас есть инструменты, чтобы этот сад цвел. Всевышний меняет положение людей, когда они начинают менять то, что в их душах. Начните с себя, и вы увидите, как милость Аллаха наполняет ваш дом светом и покоем.</p>
+            </div>
+            
+            <div class="text-center mt-20">
+                <div class="inline-block px-8 py-4 bg-[#2d4a3e] text-white rounded-full font-bold shadow-xl hover:bg-[#1f332a] transition-all cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    Вернуться к началу и повторить путь
+                </div>
+            </div>
+        </section>
+
+<section id="bonus-husband" class="mb-32 scroll-mt-24 border-t-4 border-green-200 pt-16">
+            <div class="inline-block px-4 py-1 bg-green-50 text-green-700 text-[10px] font-black uppercase tracking-widest mb-6 rounded">Бонус для братьев</div>
+            <h2 class="text-4xl serif text-[#2d4a3e] mb-10 leading-snug">10 критических ошибок мужа</h2>
+            
+            <div class="space-y-12 prose text-gray-700 max-w-none">
+                
+                <div class="relative pl-8 border-l-2 border-green-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">1. Эмоциональная отстраненность</h4>
+                    <p>Ошибка: Считать, что если в доме есть продукты и безопасность, то долг выполнен. Женщине критически важно чувствовать эмоциональный отклик. Когда муж слушает «для галочки», не вникая в чувства жены, она начинает чувствовать себя одинокой в браке.</p>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-green-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">2. Грубость и резкость тона</h4>
+                    <p>Ошибка: Повышать голос или использовать сарказм как инструмент власти. Пророк ﷺ сравнивал женщин с хрупкими сосудами. Одно резкое слово может оставить трещину в доверии, которую не заклеить годами.</p>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-green-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">3. Отсутствие помощи в быту</h4>
+                    <p>Ошибка: Считать домашние дела исключительно «женской долей». Видя, как жена выбивается из сил, и не предлагая помощь, муж теряет статус защитника и становится «еще одним ребенком», за которым нужно убирать.</p>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-green-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">4. Публичное порицание</h4>
+                    <p>Ошибка: Делать замечания, критиковать или подшучивать над женой при детях, друзьях или родителях. Это уничтожает её авторитет и рождает глубочайшую обиду. Наставление в Исламе дается только наедине.</p>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-green-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">5. Ядовитые сравнения</h4>
+                    <p>Ошибка: Ставить в пример других женщин — от блогеров до родственниц. Сравнение убивает индивидуальность жены и заставляет её верить, что она для вас «недостаточно хороша».</p>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-green-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">6. Неухоженность перед женой</h4>
+                    <p>Ошибка: Считать, что мужчине не нужно следить за собой дома. Ибн Аббас (ра) говорил: «Я наряжаюсь для своей жены так же, как она наряжается для меня». Опрятность — это знак уважения к чувствам супруги.</p>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-green-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">7. Холодность к её родителям</h4>
+                    <p>Ошибка: Игнорировать или неуважительно относиться к семье жены. Для женщины её родители — это святое. Проявляя милость к ним, вы завоевываете вечную преданность своей супруги.</p>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-green-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">8. Финансовая скупость или контроль</h4>
+                    <p>Ошибка: Выдавать деньги как «милостыню» или требовать отчета за каждую копейку. Щедрость мужа — это одна из форм поклонения. Скупость убивает в жене чувство защищенности.</p>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-green-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">9. Отсутствие «качественного» времени</h4>
+                    <p>Ошибка: Быть дома физически, но сидеть в телефоне. Жена нуждается в живом общении глаза в глаза. 15 минут искреннего разговора важнее, чем 5 часов сидения рядом перед телевизором.</p>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-green-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">10. Обесценивание её проблем</h4>
+                    <p>Ошибка: Называть её переживания «глупостями» или «женскими драмами». То, что вам кажется мелочью, для неё может быть источником сильного стресса. Будьте для неё тихой гаванью, а не судьей.</p>
+                </div>
+
+            </div>
+        </section>
+
+<section id="bonus-wife" class="mb-32 scroll-mt-24 border-t-4 border-amber-200 pt-16">
+            <div class="inline-block px-4 py-1 bg-amber-50 text-amber-700 text-[10px] font-black uppercase tracking-widest mb-6 rounded">Бонус для сестер</div>
+            <h2 class="text-4xl serif text-[#2d4a3e] mb-10 leading-snug">10 критических ошибок жены</h2>
+            
+            <div class="space-y-12 prose text-gray-700 max-w-none">
+                
+                <div class="relative pl-8 border-l-2 border-amber-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">1. Постоянная критика и «пиление»</h4>
+                    <p>Ошибка: Фокусироваться на том, что муж НЕ сделал, игнорируя то, что он делает. Постоянные замечания убивают в мужчине желание стараться. Для него дом из места покоя превращается в место «экзамена», который он никогда не может сдать.</p>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-amber-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">2. Манипуляция близостью или молчанием</h4>
+                    <p>Ошибка: Использовать отказ в ласке или «игру в молчанку» как наказание за ошибки мужа. Это рождает у мужчины чувство отверженности и толкает его к поиску эмоционального тепла вне дома. Близость — это не товар, а аманат.</p>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-amber-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">3. Неправильная встреча мужа</h4>
+                    <p>Ошибка: Обрушивать на него список проблем, жалоб на детей или претензий прямо с порога. Первые 15 минут определяют климат всего вечера. Мужчине нужно время, чтобы переключиться с внешней «войны» на домашний мир.</p>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-amber-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">4. Нарушение конфиденциальности</h4>
+                    <p>Ошибка: Обсуждать подробности семейных ссор или слабости мужа с мамой или подругами. Для мужчины его дом — это крепость. Узнав, что «сор вынесен из избы», он теряет доверие к жене как к самому близкому человеку.</p>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-amber-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">5. Соревнование за лидерство</h4>
+                    <p>Ошибка: Постоянно оспаривать решения мужа, подрывать его авторитет (особенно при детях) и пытаться доказать, что вы «умнее». Исламская модель дает мужу статус главы. Когда жена пытается стать главой, в семье наступает хаос.</p>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-amber-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">6. Неумение благодарить (Отсутствие шукра)</h4>
+                    <p>Ошибка: Воспринимать всё, что муж приносит в дом, как должное. Мужчина питается признанием его заслуг. Отсутствие простого «спасибо за твой труд» заставляет его чувствовать себя лишь «кошельком» или функцией.</p>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-amber-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">7. Неуважение к его родителям и родным</h4>
+                    <p>Ошибка: Соперничать с его матерью или критиковать его родственников. Муж всегда будет чувствовать себя между двух огней. Уважая его семью, вы проявляете высшее уважение к самому мужу.</p>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-amber-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">8. Запущенность внешнего вида для него</h4>
+                    <p>Ошибка: Выглядеть красиво «на выход» для чужих людей и ходить в неопрятной одежде перед мужем. Это подает ему сигнал: «Ты не стоишь моих усилий». Сунна — украшать себя для своего супруга.</p>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-amber-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">9. Гиперопека детей в ущерб мужу</h4>
+                    <p>Ошибка: Полностью растворяться в материнстве, забывая о роли жены. Когда дети становятся центром вселенной, а муж — «вторым сортом», он начинает чувствовать себя лишним в собственной семье.</p>
+                </div>
+
+                <div class="relative pl-8 border-l-2 border-amber-200">
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">10. Додумывание и беспочвенные подозрения</h4>
+                    <p>Ошибка: Устраивать допросы и искать подвох там, где его нет. Ревность в Исламе похвальна, если она обоснована, но постоянный контроль и недоверие душат отношения и убивают всякое желание быть искренним.</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <footer class="text-center py-20 border-t border-gray-100">
+            <p class="serif text-2xl text-[#2d4a3e] mb-4 tracking-tight">Берегите ваш Аманат</p>
+            <p class="text-[10px] text-gray-400 uppercase tracking-[0.3em] font-black">© 2026 semya_islam</p>
+        </footer>
+    </main>
+
+    <script>
+        function toggleMenu() { 
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden'); 
+            document.body.style.overflow = menu.classList.contains('hidden') ? 'auto' : 'hidden'; 
+        }
+        function toggleCheck(el) { el.querySelector('.custom-checkbox').classList.toggle('active'); }
+    </script>
+</div>
+</body>
+</html>
